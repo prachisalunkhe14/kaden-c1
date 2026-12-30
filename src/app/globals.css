@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #060608;
+  --surface: #0c0c10;
+  --surface-elevated: #121218;
+  --accent: #e03a2d;
+  --accent-bright: #ff5d50;
+  --accent-glow: rgba(224, 58, 45, 0.35);
+  --text: #f4f2ef;
+  --text-dim: rgba(244, 242, 239, 0.56);
+  --text-subtle: rgba(244, 242, 239, 0.34);
+  --line: rgba(244, 242, 239, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: auto;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(224, 58, 45, 0.35);
+  color: #ffffff;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 242, 239, 0.18);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 58, 45, 0.7);
+}
+
+/* Radial edge mask so product stills melt seamlessly into obsidian background */
+.img-blend {
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 52%, transparent 100%);
+}
+
+.img-blend-soft {
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* Subtle cinema film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Stage edge vignette */
+.stage-vignette {
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 48%, transparent 40%, rgba(6, 6, 8, 0.88) 95%),
+    linear-gradient(to bottom, rgba(6, 6, 8, 0.55) 0%, transparent 18%, transparent 78%, rgba(6, 6, 8, 0.96) 100%);
+}
+
+/* Glowing anodized red CTA button */
+.cta-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 58, 45, 0.72);
+  background: rgba(224, 58, 45, 0.1);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  box-shadow: 0 0 36px -8px rgba(224, 58, 45, 0.45);
+}
+
+.cta-pill:hover {
+  background: var(--accent);
+  border-color: var(--accent-bright);
+  color: #ffffff;
+  box-shadow: 0 0 48px -4px rgba(224, 58, 45, 0.75);
+  transform: translateY(-1px);
+}
+
+/* Scroll cue animation */
+@keyframes cuePulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.9; }
+  50% { transform: scaleY(0.55); opacity: 0.35; }
+}
+
+.scroll-cue-line {
+  transform-origin: top center;
+  animation: cuePulse 2s ease-in-out infinite;
+}
+
+@keyframes tallyPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(224, 58, 45, 0.95); }
+  50% { opacity: 0.42; box-shadow: 0 0 4px rgba(224, 58, 45, 0.4); }
+}
+
+.tally-dot {
+  animation: tallyPulse 1.8s ease-in-out infinite;
+}
+
+/* Brand page scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
